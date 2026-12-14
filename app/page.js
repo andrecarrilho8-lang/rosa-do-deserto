@@ -55,7 +55,7 @@ export default function Home() {
         <span className="clipe-aura" />
         <div className="env">
           <p className="rotulo rev clipe-rotulo">
-            Clipe oficial · novembro de 2026
+            Último lançamento · novembro de 2026
           </p>
 
           <div className="clipe-palco rev d1">
