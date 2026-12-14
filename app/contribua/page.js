@@ -33,23 +33,26 @@ export default function Contribua() {
                 Pix
               </h2>
               <p className="texto rev d1" style={{ marginTop: 20 }}>
-                É a forma mais simples e o dinheiro chega na hora. Dá para usar
-                a chave ou ler o código com o aplicativo do banco.
+                É a forma mais simples e o dinheiro chega na hora. Copie a chave
+                abaixo e cole no aplicativo do banco.
               </p>
 
               <div className="rev d2">
                 <CopiarPix chave={contribuicao.pix} />
               </div>
 
-              <div className="qr rev d3">
-                {contribuicao.pix ? (
-                  <img src="/img/qr-pix.png" alt="Código Pix do projeto" />
-                ) : (
-                  <div className="qr-vazio">
-                    <span>O código aparece aqui assim que a chave Pix for cadastrada.</span>
-                  </div>
-                )}
-              </div>
+              {contribuicao.qr && (
+                <div className="qr rev d3">
+                  <img src={contribuicao.qr} alt="Código Pix do projeto" />
+                </div>
+              )}
+
+              {contribuicao.nomeTitular && (
+                <p className="nota-titular rev d3">
+                  A conta está no nome de {contribuicao.nomeTitular}. É esse o
+                  nome que o banco mostra na hora de confirmar.
+                </p>
+              )}
             </div>
 
             <div>

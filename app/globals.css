@@ -857,3 +857,8 @@ body.travado{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .clipe-play{animation:none}
 }
+
+/* aviso de titularidade no Pix, para o doador nao travar na confirmacao */
+.nota-titular{margin-top:22px;font-size:15px;line-height:1.6;
+  color:var(--creme-fraco);border-left:2px solid rgba(189,32,40,.55);
+  padding:4px 0 4px 16px}
