@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Vela } from "@/components/Atmosfera";
 import HeroFotos from "@/components/HeroFotos";
 import Galeria from "@/components/Galeria";
+import Clipe from "@/components/Clipe";
 import { posts, ep } from "@/lib/dados";
 
 export default function Home() {
@@ -48,6 +49,48 @@ export default function Home() {
          </div>
         </div>
       </header>
+
+      {/* ---------- clipe em destaque ---------- */}
+      <section className="clipe-sec" data-cena id="clipe">
+        <span className="clipe-aura" />
+        <div className="env">
+          <p className="rotulo rev clipe-rotulo">
+            Clipe oficial · novembro de 2026
+          </p>
+
+          <div className="clipe-palco rev d1">
+            <Clipe
+              id="ZuzGH4Dsixs"
+              titulo="Denúncias Gerais"
+              capa="/img/clipe-denuncias.webp"
+              alt="Juninho Bergamin cantando com a banda na gravação do DVD"
+            />
+          </div>
+
+          <div className="clipe-pe">
+            <div className="rev d2">
+              <h2 className="clipe-nome">Denúncias Gerais</h2>
+              <p className="texto clipe-linha">
+                Do DVD O Casamento, a Rosa e a Pedra, gravado ao vivo diante de
+                plateia.
+              </p>
+            </div>
+            <div className="botoes rev d3">
+              <Link className="btn btn-cheio" href="/dvd">
+                Conhecer o DVD
+              </Link>
+              <a
+                className="btn btn-vazio"
+                href="https://www.youtube.com/watch?v=ZuzGH4Dsixs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver no YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- novidades ---------- */}
       <section className="bloco-curto novidades">
