@@ -862,3 +862,8 @@ body.travado{overflow:hidden}
 .nota-titular{margin-top:22px;font-size:15px;line-height:1.6;
   color:var(--creme-fraco);border-left:2px solid rgba(189,32,40,.55);
   padding:4px 0 4px 16px}
+
+/* o copia e cola e uma linha enorme: corta com reticencias */
+.pix-corta{min-width:0;flex:1}
+.pix-corta .pix-valor{display:block;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:15px}

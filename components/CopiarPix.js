@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 
-export default function CopiarPix({ chave }) {
+export default function CopiarPix({ chave, rotulo = "Chave Pix", truncar = false }) {
   const [copiado, setCopiado] = useState(false);
 
   if (!chave) {
     return (
       <div className="pix-caixa vazia">
-        <span className="pix-rotulo">Chave Pix</span>
+        <span className="pix-rotulo">{rotulo}</span>
         <span className="pix-valor">a cadastrar</span>
       </div>
     );
@@ -26,8 +26,8 @@ export default function CopiarPix({ chave }) {
 
   return (
     <div className="pix-caixa">
-      <div>
-        <span className="pix-rotulo">Chave Pix</span>
+      <div className={truncar ? "pix-corta" : undefined}>
+        <span className="pix-rotulo">{rotulo}</span>
         <span className="pix-valor">{chave}</span>
       </div>
       <button className="btn btn-cheio" onClick={copiar} type="button">

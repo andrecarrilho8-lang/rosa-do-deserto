@@ -33,13 +33,24 @@ export default function Contribua() {
                 Pix
               </h2>
               <p className="texto rev d1" style={{ marginTop: 20 }}>
-                É a forma mais simples e o dinheiro chega na hora. Copie a chave
-                abaixo e cole no aplicativo do banco.
+                É a forma mais simples e o dinheiro chega na hora. Leia o
+                código com a câmera do aplicativo do banco, ou copie a chave e
+                cole por lá.
               </p>
 
               <div className="rev d2">
                 <CopiarPix chave={contribuicao.pix} />
               </div>
+
+              {contribuicao.copiaECola && (
+                <div className="rev d3" style={{ marginTop: 14 }}>
+                  <CopiarPix
+                    chave={contribuicao.copiaECola}
+                    rotulo="Pix copia e cola"
+                    truncar
+                  />
+                </div>
+              )}
 
               {contribuicao.qr && (
                 <div className="qr rev d3">
