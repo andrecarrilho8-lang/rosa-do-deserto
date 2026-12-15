@@ -883,3 +883,19 @@ body.travado{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .clipe-play{animation:none}
 }
+
+/* ==================== SPOTIFY ==================== */
+.spotify-sec{position:relative;
+  background:linear-gradient(180deg,var(--preto) 0%,#140308 34%,#140308 66%,
+    var(--preto) 100%)}
+.spotify-topo{display:flex;align-items:flex-end;justify-content:space-between;
+  gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.spotify-player{position:relative;border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 90px -46px rgba(0,0,0,.95),0 0 70px -30px rgba(189,32,40,.34)}
+.spotify-player iframe{display:block;border:0;border-radius:14px}
+
+/* crédito de autoria do site */
+.rodape .credito a{color:var(--creme-fraco);text-decoration:none;
+  border-bottom:1px solid rgba(232,205,178,.22);transition:color .4s var(--suave),
+  border-color .4s var(--suave)}
+.rodape .credito a:hover{color:var(--creme-forte);border-color:var(--creme)}

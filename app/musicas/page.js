@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { musicas, ep } from "@/lib/dados";
+import { musicas, ep, redes } from "@/lib/dados";
 
 export const metadata = {
   title: "Músicas | Projeto Rosa do Deserto",
@@ -126,6 +126,39 @@ export default function Musicas() {
       </section>
 
       {/* ---------- EP e nota ---------- */}
+      <section className="bloco spotify-sec" data-cena>
+        <div className="env">
+          <div className="spotify-topo">
+            <div>
+              <p className="rotulo rev">Streaming</p>
+              <h2 className="titulo rev d1" style={{ maxWidth: "15ch" }}>
+                Ouça no Spotify
+              </h2>
+            </div>
+            <a
+              className="btn btn-vazio rev d2"
+              href={redes.spotifyArtista}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir o perfil
+            </a>
+          </div>
+
+          <div className="spotify-player rev d2">
+            <iframe
+              src={redes.spotifyEmbed}
+              title="Juninho Bergamin no Spotify"
+              width="100%"
+              height="352"
+              frameBorder="0"
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="bloco-curto ep-sec">
         <div className="env">
           <div className="ep rev">

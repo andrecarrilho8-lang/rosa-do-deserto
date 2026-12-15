@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redes } from "@/lib/dados";
 
 export default function Rodape() {
   return (
@@ -13,8 +14,17 @@ export default function Rodape() {
             </p>
           </div>
           <div>
-            <h5>Ouvir</h5>
+            <h5>Ouvir e acompanhar</h5>
             <ul>
+              <li>
+                <a
+                  href={redes.spotifyArtista}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Spotify
+                </a>
+              </li>
               <li>
                 <a
                   href="https://youtu.be/bVfFE7b9ybc"
@@ -24,8 +34,15 @@ export default function Rodape() {
                   YouTube
                 </a>
               </li>
-              <li><span className="pendente">Spotify, a confirmar</span></li>
-              <li><span className="pendente">Instagram, a confirmar</span></li>
+              <li>
+                <a
+                  href={redes.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instagram
+                </a>
+              </li>
               <li><span className="pendente">Facebook, a confirmar</span></li>
             </ul>
           </div>
@@ -42,7 +59,23 @@ export default function Rodape() {
         </div>
         <div className="base">
           <span>Projeto Rosa do Deserto, 2026</span>
-          <span>Site em construção, conteúdo sendo preenchido</span>
+          <span className="credito">
+            Site produzido por{" "}
+            <a
+              href="https://www.andrecarrilho.com.br"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              André Carrilho
+            </a>{" "}
+            <a
+              href="https://www.instagram.com/oandrecarrilho/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @oandrecarrilho
+            </a>
+          </span>
         </div>
       </div>
     </footer>
