@@ -866,4 +866,5 @@ body.travado{overflow:hidden}
 /* o copia e cola e uma linha enorme: corta com reticencias */
 .pix-corta{min-width:0;flex:1}
 .pix-corta .pix-valor{display:block;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;font-size:15px}
+  text-overflow:ellipsis;font-family:var(--corpo);font-size:14px;
+  letter-spacing:.01em;color:var(--creme-fraco)}
