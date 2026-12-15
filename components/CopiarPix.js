@@ -2,21 +2,16 @@
 
 import { useState } from "react";
 
-export default function CopiarPix({ chave, rotulo = "Chave Pix", truncar = false }) {
+// Botao que copia um texto e avisa que copiou. Serve tanto para a chave
+// quanto para o codigo do Pix copia e cola.
+export default function CopiarPix({ texto, rotulo, variante = "cheio" }) {
   const [copiado, setCopiado] = useState(false);
 
-  if (!chave) {
-    return (
-      <div className="pix-caixa vazia">
-        <span className="pix-rotulo">{rotulo}</span>
-        <span className="pix-valor">a cadastrar</span>
-      </div>
-    );
-  }
+  if (!texto) return null;
 
   async function copiar() {
     try {
-      await navigator.clipboard.writeText(chave);
+      await navigator.clipboard.writeText(texto);
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2200);
     } catch {
@@ -25,14 +20,21 @@ export default function CopiarPix({ chave, rotulo = "Chave Pix", truncar = false
   }
 
   return (
-    <div className="pix-caixa">
-      <div className={truncar ? "pix-corta" : undefined}>
-        <span className="pix-rotulo">{rotulo}</span>
-        <span className="pix-valor">{chave}</span>
-      </div>
-      <button className="btn btn-cheio" onClick={copiar} type="button">
-        {copiado ? "Copiado" : "Copiar"}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={copiar}
+      className={`btn btn-${variante} btn-copiar${copiado ? " copiado" : ""}`}
+    >
+      {copiado ? (
+        <>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+          Copiado
+        </>
+      ) : (
+        rotulo
+      )}
+    </button>
   );
 }

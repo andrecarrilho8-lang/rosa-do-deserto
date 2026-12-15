@@ -38,32 +38,41 @@ export default function Contribua() {
                 cole por lá.
               </p>
 
-              <div className="rev d2">
-                <CopiarPix chave={contribuicao.pix} />
+              <div className="cartao-pix rev d2">
+                {contribuicao.qr && (
+                  <div className="pix-qr">
+                    <img
+                      src={contribuicao.qr}
+                      alt="Código Pix do Projeto Rosa do Deserto"
+                    />
+                  </div>
+                )}
+
+                <div className="pix-info">
+                  <span className="pix-rotulo">Chave Pix</span>
+                  <p className="pix-chave">{contribuicao.pix}</p>
+
+                  <div className="pix-acoes">
+                    <CopiarPix
+                      texto={contribuicao.pix}
+                      rotulo="Copiar chave"
+                      variante="cheio"
+                    />
+                    <CopiarPix
+                      texto={contribuicao.copiaECola}
+                      rotulo="Copiar código"
+                      variante="vazio"
+                    />
+                  </div>
+
+                  {contribuicao.nomeTitular && (
+                    <p className="pix-titular">
+                      A conta está no nome de {contribuicao.nomeTitular}. É esse
+                      o nome que o banco mostra na confirmação.
+                    </p>
+                  )}
+                </div>
               </div>
-
-              {contribuicao.copiaECola && (
-                <div className="rev d3" style={{ marginTop: 14 }}>
-                  <CopiarPix
-                    chave={contribuicao.copiaECola}
-                    rotulo="Pix copia e cola"
-                    truncar
-                  />
-                </div>
-              )}
-
-              {contribuicao.qr && (
-                <div className="qr rev d3">
-                  <img src={contribuicao.qr} alt="Código Pix do projeto" />
-                </div>
-              )}
-
-              {contribuicao.nomeTitular && (
-                <p className="nota-titular rev d3">
-                  A conta está no nome de {contribuicao.nomeTitular}. É esse o
-                  nome que o banco mostra na hora de confirmar.
-                </p>
-              )}
             </div>
 
             <div>
